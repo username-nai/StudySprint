@@ -1,0 +1,28 @@
+name: StudySprint CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: C++ Static Lint, Unit Tests, gcov Coverage & Frontend Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run strict C++17 static warning check (-Wall -Wextra -Wpedantic -Werror)
+        run: make lint
+
+      - name: Run C++17 TDD unit tests and gcov line coverage
+        run: make coverage
+
+      - name: Build and verify C++ CLI demo binary
+        run: make run && make clean
+
+      - name: Verify standalone Web Frontend JavaScript syntax
+        run: node --check frontend/app.js

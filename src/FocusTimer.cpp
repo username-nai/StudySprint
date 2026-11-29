@@ -66,7 +66,7 @@ void FocusTimer::pause() {
 }
 
 void FocusTimer::reset() {
-    // Initial implementation (PR #2 review flagged missing running_ = false)
+    running_ = false;
     remainingSeconds_ = totalSeconds_;
 }
 

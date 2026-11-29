@@ -36,7 +36,9 @@ int ReadinessCalculator::calculateDaysUntilExam(
 int ReadinessCalculator::calculateOverallCompletionPercent(
     const std::vector<Topic>& topics
 ) {
-    // Initial implementation (PR #2 review flagged missing empty-vector guard)
+    if (topics.empty()) {
+        return 0;
+    }
     int doneCount = 0;
     for (const Topic& t : topics) {
         if (t.status == TopicStatus::Done) {

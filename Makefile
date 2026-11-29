@@ -1,13 +1,8 @@
 # StudySprint Makefile — C++17 Build, Unit Tests, Code Coverage & Static Checks
 # Automatically uses Homebrew g++-15 / gcov-15 on macOS if installed, else standard g++ / gcov.
 
-ifneq ($(wildcard /opt/homebrew/bin/g++-15),)
-  CXX      ?= /opt/homebrew/bin/g++-15
-  GCOV     ?= /opt/homebrew/bin/gcov-15
-else
-  CXX      ?= g++
-  GCOV     ?= gcov
-endif
+CXX        := c++
+GCOV       := gcov
 
 CXXFLAGS   := -std=c++17 -Iinclude -Wall -Wextra -Wpedantic
 STRICT_FLG := -Werror
@@ -53,8 +48,8 @@ coverage: clean
 	$(CXX) $(CXXFLAGS) $(COV_FLAGS) $(BUILD_DIR)/*.o -o $(BUILD_DIR)/run_tests_cov
 	./$(BUILD_DIR)/run_tests_cov
 	@echo ""
-	@echo "=== C++ gcov Line Coverage Report ==="
-	$(GCOV) -o $(BUILD_DIR) $(CORE_SRCS)
+	@echo "=== C++ gcov Line Coverage Summary (src/) ==="
+	@$(GCOV) -n -o $(BUILD_DIR) $(CORE_SRCS) | grep -A 1 "File 'src/"
 
 clean:
 	rm -rf $(BUILD_DIR) *.gcov *.gcda *.gcno

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-density="comfortable">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,61 +7,147 @@
     <link rel="stylesheet" href="./frontend/styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <!-- Top Application Header -->
-      <header class="app-header">
-        <div class="brand-group">
-          <div class="brand-logo" aria-hidden="true">⚡</div>
-          <div>
-            <h1>StudySprint</h1>
-            <p id="header-tagline">Semester Study &amp; Exam Prep Tracker</p>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <h1>⚡ StudySprint</h1>
+          <p class="subtitle">Semester Study &amp; Exam Prep Tracker</p>
+        </div>
+        <button type="button" id="btn-theme" onclick="toggleTheme()">🌙 Dark Mode</button>
+      </header>
+
+      <!-- Simple 5-Module Navigation Tabs -->
+      <nav class="tabs">
+        <button type="button" class="tab active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+        <button type="button" class="tab" data-tab="courses" onclick="switchTab('courses')">Courses</button>
+        <button type="button" class="tab" data-tab="topics" onclick="switchTab('topics')">Syllabus</button>
+        <button type="button" class="tab" data-tab="timer" onclick="switchTab('timer')">Focus Timer</button>
+        <button type="button" class="tab" data-tab="settings" onclick="switchTab('settings')">Data &amp; Settings</button>
+      </nav>
+
+      <!-- MODULE 4: Readiness Dashboard -->
+      <section id="tab-dashboard" class="panel">
+        <div class="stats-row">
+          <div class="stat-box">
+            <span>Overall Completion</span>
+            <strong id="stat-overall">0%</strong>
+          </div>
+          <div class="stat-box">
+            <span>Topics Done</span>
+            <strong id="stat-topics">0 / 0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Study Logged</span>
+            <strong id="stat-hours">0 mins</strong>
+          </div>
+          <div class="stat-box">
+            <span>Next Exam</span>
+            <strong id="stat-next-exam">—</strong>
           </div>
         </div>
 
-        <div class="header-quick-actions">
-          <button
-            type="button"
-            id="btn-quick-density"
-            class="btn btn-secondary btn-sm"
-            title="Toggle comfortable or compact density"
-          >
-            Compact View
-          </button>
-          <button
-            type="button"
-            id="btn-quick-theme"
-            class="btn btn-secondary btn-sm"
-            title="Toggle light or dark theme"
-          >
-            🌙 Dark
-          </button>
+        <h2>Course Readiness &amp; Exam Countdowns</h2>
+        <div id="dashboard-list" class="list"></div>
+      </section>
+
+      <!-- MODULE 1: Course & Subject Manager -->
+      <section id="tab-courses" class="panel hidden">
+        <h2 id="course-form-title">Add Course</h2>
+        <form id="course-form" class="row-form" onsubmit="saveCourse(event)">
+          <input type="hidden" id="course-edit-id" />
+          <input type="text" id="course-code" placeholder="Code (e.g. CSE 3206)" required />
+          <input type="text" id="course-title" placeholder="Course Title" required />
+          <input type="date" id="course-date" required />
+          <button type="submit" class="primary">Save Course</button>
+          <button type="button" id="course-cancel-btn" class="hidden" onclick="resetCourseForm()">Cancel</button>
+        </form>
+
+        <h2>My Courses</h2>
+        <div id="course-list" class="list"></div>
+      </section>
+
+      <!-- MODULE 2: Topic & Syllabus Tracker -->
+      <section id="tab-topics" class="panel hidden">
+        <h2>Add Syllabus Topic</h2>
+        <form class="row-form" onsubmit="addTopic(event)">
+          <select id="topic-course" required></select>
+          <input type="text" id="topic-title" placeholder="Topic name (e.g. Design Patterns)" required />
+          <select id="topic-priority">
+            <option value="high">High Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+          <button type="submit" class="primary">Add Topic</button>
+        </form>
+
+        <div class="filter-bar">
+          <label>Course:
+            <select id="filter-course" onchange="render()">
+              <option value="all">All Courses</option>
+            </select>
+          </label>
+          <label>Status:
+            <select id="filter-status" onchange="render()">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>Sort Strategy:
+            <select id="sort-strategy" onchange="render()">
+              <option value="urgency">Exam Urgency</option>
+              <option value="status">Completion Status</option>
+              <option value="priority">Priority</option>
+            </select>
+          </label>
         </div>
-      </header>
 
-      <!-- Navigation Across the 5 Frontend Modules -->
-      <nav class="nav-tabs" aria-label="StudySprint Modules">
-        <button type="button" class="nav-tab active" data-tab="dashboard">
-          📊 Dashboard
-        </button>
-        <button type="button" class="nav-tab" data-tab="courses">
-          📚 Courses <span class="tab-count" id="nav-count-courses">0</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="topics">
-          ✅ Syllabus <span class="tab-count" id="nav-count-topics">0</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="timer">
-          ⏱ Focus Timer <span class="tab-count" id="nav-count-sessions">0</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="settings">
-          ⚙ Data &amp; Settings
-        </button>
-      </nav>
+        <div id="topic-list" class="list"></div>
+      </section>
 
-      <!-- Active Module Workspace Container -->
-      <main id="app-view"></main>
+      <!-- MODULE 3: Focus Timer & Session Log -->
+      <section id="tab-timer" class="panel hidden">
+        <h2>Study Sprint Timer</h2>
+        <div class="timer-box">
+          <div class="row-form center">
+            <select id="timer-course"></select>
+            <select id="timer-preset" onchange="changeSprintDuration()">
+              <option value="15">15 mins</option>
+              <option value="25" selected>25 mins</option>
+              <option value="45">45 mins</option>
+            </select>
+          </div>
+
+          <div id="timer-display" class="clock">25:00</div>
+
+          <div class="row-form center">
+            <button type="button" class="primary" onclick="startTimer()">Start</button>
+            <button type="button" onclick="pauseTimer()">Pause</button>
+            <button type="button" onclick="resetTimer()">Reset</button>
+            <button type="button" onclick="completeAndLogSession()">Log Session</button>
+          </div>
+        </div>
+
+        <h2>Completed Study Sessions</h2>
+        <div id="session-list" class="list"></div>
+      </section>
+
+      <!-- MODULE 5: Data & Settings Manager -->
+      <section id="tab-settings" class="panel hidden">
+        <h2>Backup &amp; Workspace Settings</h2>
+        <p class="subtitle">All data is saved automatically in browser <code>localStorage</code>.</p>
+        <div class="settings-actions">
+          <button type="button" class="primary" onclick="exportJson()">Export JSON Backup</button>
+          <button type="button" onclick="document.getElementById('import-file').click()">Import JSON Backup</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJson(event)" />
+          <button type="button" onclick="resetSampleData()">Reset Sample Data</button>
+          <button type="button" class="danger" onclick="clearAllData()">Clear All Data</button>
+        </div>
+      </section>
     </div>
 
     <script src="./frontend/app.js"></script>
   </body>
 </html>
-

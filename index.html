@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySprint — Semester Study &amp; Exam Prep Tracker</title>
+    <link rel="stylesheet" href="./frontend/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Application Header -->
+      <header class="app-header">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">⚡</div>
+          <div>
+            <h1>StudySprint</h1>
+            <p id="header-tagline">Semester Study &amp; Exam Prep Tracker</p>
+          </div>
+        </div>
+
+        <div class="header-quick-actions">
+          <button
+            type="button"
+            id="btn-quick-density"
+            class="btn btn-secondary btn-sm"
+            title="Toggle comfortable or compact density"
+          >
+            Compact View
+          </button>
+          <button
+            type="button"
+            id="btn-quick-theme"
+            class="btn btn-secondary btn-sm"
+            title="Toggle light or dark theme"
+          >
+            🌙 Dark
+          </button>
+        </div>
+      </header>
+
+      <!-- Navigation Across the 5 Frontend Modules -->
+      <nav class="nav-tabs" aria-label="StudySprint Modules">
+        <button type="button" class="nav-tab active" data-tab="dashboard">
+          📊 Dashboard
+        </button>
+        <button type="button" class="nav-tab" data-tab="courses">
+          📚 Courses <span class="tab-count" id="nav-count-courses">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="topics">
+          ✅ Syllabus <span class="tab-count" id="nav-count-topics">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="timer">
+          ⏱ Focus Timer <span class="tab-count" id="nav-count-sessions">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings">
+          ⚙ Data &amp; Settings
+        </button>
+      </nav>
+
+      <!-- Active Module Workspace Container -->
+      <main id="app-view"></main>
+    </div>
+
+    <script src="./frontend/app.js"></script>
+  </body>
+</html>

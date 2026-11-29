@@ -383,3 +383,4 @@ int main() {
     std::cout << "Result: " << g_testsPassed << "/" << g_testsRun << " test suites passed.\n";
     return (g_testsPassed == g_testsRun) ? 0 : 1;
 }
+

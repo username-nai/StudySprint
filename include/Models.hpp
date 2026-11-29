@@ -76,3 +76,4 @@ inline std::string priorityToString(TopicPriority priority) {
 } // namespace StudySprint
 
 #endif // MODELS_HPP
+

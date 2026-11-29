@@ -67,3 +67,4 @@ int main() {
     std::cout << "\n[FocusTimer] Ready at " << FocusTimer::formatClock(timer.getRemainingSeconds()) << "\n";
     return 0;
 }
+

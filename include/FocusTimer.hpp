@@ -53,3 +53,4 @@ private:
 } // namespace StudySprint
 
 #endif // FOCUS_TIMER_HPP
+

@@ -101,3 +101,4 @@ Because `index.html` and `frontend/` are pure static files using `localStorage`,
 - [`docs/04_testing_report.md`](docs/04_testing_report.md) — TDD approach, `MockStorage` & `FakeClock` mocks, and `gcov` Coverage Summary (`94.72%`)
 - [`docs/05_git_workflow.md`](docs/05_git_workflow.md) — Branch graph, 2 simulated PRs (1 accepted, 1 revised), and real merge conflict resolution
 - [`docs/06_new_technique.md`](docs/06_new_technique.md) — Strict C++ static warning gate + `gcov` + GitHub Actions CI workflow
+

@@ -75,3 +75,4 @@ We selected an **Agile (Scrum + Kanban)** process model organized into short, ve
 - **AC-5.1:** Clicking **Export JSON Backup** downloads a timestamped `.json` file containing courses, topics, sessions, and settings.
 - **AC-5.2:** Importing valid JSON restores the workspace, while malformed JSON shows an error alert without corrupting existing state.
 - **AC-5.3:** Toggling **Light/Dark** theme and **Comfortable/Compact** view updates the UI immediately and persists in `localStorage`.
+

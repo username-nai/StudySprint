@@ -92,3 +92,4 @@ const std::string STORAGE_KEY = "studysprint_state_v1";
 
 ### Resolution Note (`afde37d`)
 Both branches introduced distinct constants needed by the application (`DEFAULT_SPRINT_MINUTES` for the timer module and `BACKUP_FILE_PREFIX` for backup exports). Instead of discarding either side, we manually edited `include/AppConfig.hpp` to retain **both** constants alongside unified `APP_VERSION = "1.2.0"` and `APP_TAGLINE = "Semester Study Sprints, Exam Readiness & Offline Backup"`, verified compilation with `make lint` and `make test`, and committed merge commit `afde37d`.
+

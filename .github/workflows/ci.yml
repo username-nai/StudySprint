@@ -26,3 +26,4 @@ jobs:
 
       - name: Verify standalone Web Frontend JavaScript syntax
         run: node --check frontend/app.js
+

@@ -50,3 +50,4 @@ Measured with `c++ -std=c++17 -O0 -g --coverage` and `gcov`:
 | **Total Core C++ Engine** | **All 5 Core Source Modules** | **417** | **395** | **94.72%** |
 
 > *Note: The remaining ~5% unexecuted lines correspond solely to `SystemClock::nowSeconds()` (intentionally bypassed in unit tests via `FakeClock`) and defensive `nullptr` primary-storage branches.*
+

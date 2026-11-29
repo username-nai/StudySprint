@@ -70,3 +70,4 @@ private:
 } // namespace StudySprint
 
 #endif // STORAGE_DECORATOR_HPP
+

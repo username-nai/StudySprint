@@ -173,3 +173,4 @@ classDiagram
   External key-value persistence (such as browser `localStorage` or disk storage) can throw runtime errors when storage quota is full (`QuotaExceededError`), when privacy mode blocks access (`SecurityError`), or when saved JSON is corrupted. `SafeStorageDecorator` implements the same `IStorage` interface as the underlying storage while transparently wrapping reads/writes in `try/catch` guards, verifying JSON delimiters, notifying `IStorageObserver` listeners, and failing over automatically to an internal `InMemoryStorage` backup.
 - **Rejected Alternative:** *Inheritance Subclassing (`SafeFileStorage : public FileStorage`)*  
   - **Reason Rejected:** Inheritance locks fault-tolerance logic to a single concrete storage class. Using object composition via Decorator lets us wrap *any* `IStorage` implementation—including `MockStorage` in unit tests—with identical fallback behavior.
+

@@ -53,3 +53,4 @@ private:
 } // namespace StudySprint
 
 #endif // STUDY_ENTITY_FACTORY_HPP
+

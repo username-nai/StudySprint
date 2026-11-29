@@ -76,3 +76,4 @@ private:
 } // namespace StudySprint
 
 #endif // TOPIC_SORT_STRATEGY_HPP
+

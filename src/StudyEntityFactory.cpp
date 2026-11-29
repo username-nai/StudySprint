@@ -152,3 +152,4 @@ StudySession StudyEntityFactory::createSession(
 }
 
 } // namespace StudySprint
+

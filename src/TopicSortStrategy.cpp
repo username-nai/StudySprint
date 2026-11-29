@@ -168,3 +168,4 @@ std::vector<Topic> TopicQueryContext::query(
 }
 
 } // namespace StudySprint
+

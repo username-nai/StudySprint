@@ -30,3 +30,4 @@ In university group or sessional projects, two problems frequently break demos a
 3. **Verified Coverage & Syntax Metrics:**
    - Confirmed **6/6 C++ unit test suites passing** with **94.72% line coverage** (`395 / 417` lines).
    - Confirmed `frontend/app.js` passes static syntax verification cleanly.
+

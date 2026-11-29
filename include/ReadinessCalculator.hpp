@@ -36,3 +36,4 @@ private:
 } // namespace StudySprint
 
 #endif // READINESS_CALCULATOR_HPP
+
